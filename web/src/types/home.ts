@@ -4,6 +4,7 @@ export type AppTab = "home" | "explore" | "run" | "history" | "my";
 export type Difficulty = "easy" | "medium" | "hard";
 export type RightActionType = "notification" | "profile";
 export type RewardService = "toss" | "cashwalk";
+export type LocationStatus = "idle" | "loading" | "success" | "error";
 
 export type LocationSummary = {
   id: string;
@@ -55,6 +56,7 @@ export type HeaderProps = {
   currentLocationName?: string;
   showLocationBadge?: boolean;
   rightActionType?: RightActionType;
+  locationStatus?: LocationStatus;
   onClickLocation: () => void;
   onClickRightAction: () => void;
 };
@@ -62,6 +64,12 @@ export type HeaderProps = {
 export type BottomNavigationProps = {
   activeTab: AppTab;
   onChangeTab: (tab: AppTab) => void;
+};
+
+export type AppShellProps = {
+  activeTab: AppTab;
+  onChangeTab: (tab: AppTab) => void;
+  children: React.ReactNode;
 };
 
 export type HeroSearchSectionProps = {
@@ -195,6 +203,8 @@ export type HomePageViewModel = {
     courses: CourseSummary[];
     isLoading?: boolean;
     errorMessage?: string;
+    emptyTitle?: string;
+    emptyDescription?: string;
   };
   aiCourseSection: {
     title: string;
@@ -215,16 +225,11 @@ export type HomePageViewModel = {
 };
 
 export type HomePageProps = {
+  viewModel: HomePageViewModel;
   currentLocation: Nullable<LocationSummary>;
-  searchPlaceholder?: string;
-  themes: ThemeItem[];
-  nearbyCourses: CourseSummary[];
-  popularDestinations: DestinationSummary[];
-  rewardSummary: RewardSummary;
+  locationStatus?: LocationStatus;
   isFirstVisit?: boolean;
   isLocationPermissionGranted?: boolean;
-  isNearbyCoursesLoading?: boolean;
-  nearbyCoursesError?: string;
   onClickSearch: () => void;
   onClickCurrentLocation: () => void;
   onClickNotification: () => void;
@@ -236,4 +241,5 @@ export type HomePageProps = {
   onClickDestination: (destinationId: string) => void;
   onClickRewardStatus: () => void;
   onRetryNearbyCourses: () => void;
+  onChangeTab: (tab: AppTab) => void;
 };

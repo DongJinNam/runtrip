@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "serve": "npm --prefix web run serve"
+  },
   "dependencies": {
     "codex-cli": "^0.1.3"
   }
