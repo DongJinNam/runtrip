@@ -1,45 +1,73 @@
-# RunTrip Web
+# React + TypeScript + Vite
 
-## 목표
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-RunTrip 웹은 모바일 우선(Mobile First) 반응형 경험을 제공합니다. 사용자는 여행지 추천을 받고, 러닝 테마를 선택하며, 코스를 확인하고 실행할 수 있습니다.
+Currently, two official plugins are available:
 
-## 주요 화면
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-1. 홈 화면
-   - 위치 기반 관광지 추천
-   - 러닝 테마 카드
-   - 인기 코스 / 신작 코스
+## React Compiler
 
-2. 코스 생성 화면
-   - 출발 위치 선택
-   - 러닝 테마 선택
-   - 추천 범위 설정
-   - 자동 코스 생성 버튼
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-3. 코스 상세 화면
-   - 거리 / 예상 시간 / 고도 변화
-   - 포토 스팟, 편의시설 정보
-   - 지도 기반 경로 시각화
-   - 공유 버튼
+## Expanding the ESLint configuration
 
-4. 기록 화면
-   - 지난 러닝 기록
-   - 여행 기록과 연동
-   - 거리, 시간, 코스 요약
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 기술 스택 (권장)
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-* React / Vue / Svelte 중 하나
-* CSS-in-JS 또는 TailwindCSS
-* 반응형 그리드 + 유연한 네비게이션
-* 지도 API 연동 (카카오/네이버)
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## mobile-first 구성 요소
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-* `Header` / `BottomNavigation`
-* `CourseCard`
-* `CourseDetailPanel`
-* `ThemeSelector`
-* `MapView`
-* `RunHistoryItem`
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
