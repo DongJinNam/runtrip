@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Lock files
+package-lock.json
+npm-debug.log*
+yarn.lock
+yarn-error.log*
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+.cache/
+.turbo/
+.next/
+
+# Environment files
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Generated binaries and archives
+*.exe
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+*.war
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
